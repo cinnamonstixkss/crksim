@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>crk sim</title>
 <style>
   @font-face {
@@ -13,8 +13,16 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+  }
   body {
-    min-height: 100vh;
     background-color: #000;
     background-image: url('./background.png');
     background-size: cover;
@@ -23,11 +31,7 @@
     color: #fff;
     font-family: 'CookieRun', sans-serif;
     font-weight: 400;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     padding: 18px 24px;
-    overflow: hidden;
     cursor: pointer;
   }
   .top-bar {
@@ -42,7 +46,7 @@
   }
   .touch-prompt {
     position: fixed;
-    bottom: 64px;
+    bottom: 88px;
     left: 50%;
     transform: translateX(-50%);
     font-size: 18px;
@@ -50,13 +54,16 @@
     letter-spacing: -0.02em;
     text-shadow: 0 2px 8px #000;
     animation: pulse 2s infinite;
+    z-index: 2;
   }
   .bottom-bar {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+    bottom: 80px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    width: 100%;
-    padding-bottom: 36px;
   }
   .update-title-img {
     max-width: 240px;
@@ -77,8 +84,8 @@
 <body>
   <div class="top-bar">
     <div>
-      <div>version: 10 beta</div>
-      <div>mid: 1</div>
+      <div>version: 5 beta</div>
+      <div>mid: </div>
       <div>server: html</div>
     </div>
     <div>&#9654; &nbsp; &#9881;</div>
