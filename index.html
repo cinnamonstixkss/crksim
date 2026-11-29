@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>crk sim</title>
+<style>
+  @font-face {
+    font-family: 'CookieRun';
+    src: url('CookieRun-Regular.woff2') format('woff2'),
+         url('CookieRun-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'CookieRun';
+    src: url('CookieRun-Bold.woff2') format('woff2'),
+         url('CookieRun-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background-color: #000;
+    background-image: url('background.png'); /* Replace with your background PNG */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-family: 'CookieRun', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 24px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
+  .touch-prompt {
+    position: fixed;
+    bottom: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 8px #000;
+    animation: pulse 2s infinite;
+  }
+  .bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+  }
+  .update-title-img {
+    max-width: 240px;
+    height: auto;
+    object-fit: contain;
+  }
+  .crk-logo-img {
+    max-width: 220px;
+    height: auto;
+    object-fit: contain;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <div>version: 1 beta</div>
+      <div>mid: </div>
+      <div>server: html</div>
+    </div>
+    <div>&#9654; &nbsp; &#9881;</div>
+  </div>
+
+  <div class="touch-prompt">Touch to Start</div>
+
+  <div class="bottom-bar">
+    <img src="update-title.png" alt="Update Title" class="update-title-img" />
+    <img src="crk-logo.png" alt="Cookie Run Kingdom Logo" class="crk-logo-img" />
+  </div>
+</body>
+</html>
