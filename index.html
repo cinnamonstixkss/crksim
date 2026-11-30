@@ -52,7 +52,7 @@
   .loading-screen {
     position: fixed;
     inset: 0;
-    background-color: #000;
+    background: transparent;
     display: none;
     flex-direction: column;
     align-items: center;
@@ -150,7 +150,7 @@
   </div>
 
   <div class="loading-screen" id="loadingScreen">
-    <img src="./loading.gif" alt="Loading" class="loading-gif" onerror="this.style.display='none'" />
+    <img src="./loading.gif" alt="Loading GIF" class="loading-gif" />
     <div class="loading-text">Loading...</div>
   </div>
 
@@ -158,14 +158,14 @@
 
   <div class="top-bar">
     <div>
-      <div>version: 23 beta</div>
+      <div>version: 24 beta</div>
       <div>mid: </div>
       <div>server: html</div>
     </div>
     <div>&#9654; &nbsp; &#9881;</div>
   </div>
 
-  <div class="touch-prompt">Touch to Start</div>
+  <div class="touch-prompt" id="touchPrompt">Touch to Start</div>
 
   <div class="bottom-bar">
     <img src="./update-title.png" alt="Update Title" class="update-title-img" />
@@ -188,6 +188,7 @@
     document.body.addEventListener('click', () => {
       if (!readyToStart || started) return;
       started = true;
+      document.getElementById('touchPrompt').style.display = 'none';
       document.getElementById('loadingScreen').classList.add('active');
     });
   </script>
