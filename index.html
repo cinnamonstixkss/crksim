@@ -30,6 +30,25 @@
     padding: 18px 24px;
     cursor: pointer;
   }
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.6s ease;
+  }
+  .splash-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .loading-logo-img {
+    width: min(75vw, 420px);
+    height: auto;
+    object-fit: contain;
+  }
   .bg-img {
     position: fixed;
     inset: 0;
@@ -47,8 +66,8 @@
     align-items: flex-start;
     font-size: 12px;
     font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: 0.04em;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
     -webkit-text-stroke: 2px #000;
     paint-order: stroke fill;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
@@ -60,7 +79,7 @@
     transform: translateX(-50%);
     font-size: 18px;
     font-weight: 400;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.025em;
     -webkit-text-stroke: 3px #000;
     paint-order: stroke fill;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
@@ -94,11 +113,15 @@
 </style>
 </head>
 <body>
+  <div class="splash-screen" id="splashScreen">
+    <img src="./loading-logo.png" alt="Loading Logo" class="loading-logo-img" />
+  </div>
+
   <img src="./background.png" alt="" class="bg-img" onerror="this.style.display='none'" />
 
   <div class="top-bar">
     <div>
-      <div>version: 17 beta</div>
+      <div>version: 19 beta</div>
       <div>mid: </div>
       <div>server: html</div>
     </div>
@@ -111,5 +134,13 @@
     <img src="./update-title.png" alt="Update Title" class="update-title-img" />
     <img src="./crk-logo.png" alt="Cookie Run Kingdom Logo" class="crk-logo-img" />
   </div>
+
+  <script>
+    setTimeout(() => {
+      const splash = document.getElementById('splashScreen');
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 650);
+    }, 5000);
+  </script>
 </body>
 </html>
