@@ -49,6 +49,38 @@
     height: auto;
     object-fit: contain;
   }
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    background-color: #000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 9;
+    transition: opacity 0.2s ease;
+  }
+  .loading-screen.active {
+    display: flex;
+  }
+  .loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .loading-gif {
+    width: min(35vw, 150px);
+    height: auto;
+    object-fit: contain;
+  }
+  .loading-text {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  }
   .bg-img {
     position: fixed;
     inset: 0;
@@ -117,11 +149,16 @@
     <img src="./loading-logo.png" alt="Loading Logo" class="loading-logo-img" />
   </div>
 
+  <div class="loading-screen" id="loadingScreen">
+    <img src="./loading.gif" alt="Loading" class="loading-gif" onerror="this.style.display='none'" />
+    <div class="loading-text">Loading...</div>
+  </div>
+
   <img src="./background.png" alt="" class="bg-img" onerror="this.style.display='none'" />
 
   <div class="top-bar">
     <div>
-      <div>version: 22 beta</div>
+      <div>version: 23 beta</div>
       <div>mid: </div>
       <div>server: html</div>
     </div>
@@ -136,11 +173,23 @@
   </div>
 
   <script>
+    let readyToStart = false;
+    let started = false;
+
     setTimeout(() => {
       const splash = document.getElementById('splashScreen');
       splash.classList.add('fade-out');
-      setTimeout(() => splash.remove(), 220);
+      setTimeout(() => {
+        splash.remove();
+        readyToStart = true;
+      }, 220);
     }, 3000);
+
+    document.body.addEventListener('click', () => {
+      if (!readyToStart || started) return;
+      started = true;
+      document.getElementById('loadingScreen').classList.add('active');
+    });
   </script>
 </body>
 </html>
