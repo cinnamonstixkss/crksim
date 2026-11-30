@@ -38,6 +38,11 @@
     align-items: center;
     justify-content: center;
     z-index: 10;
+    transition: opacity 0.2s ease;
+  }
+  .splash-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
   }
   .loading-logo-img {
     width: min(75vw, 420px);
@@ -116,7 +121,7 @@
 
   <div class="top-bar">
     <div>
-      <div>version: 21 beta</div>
+      <div>version: 22 beta</div>
       <div>mid: </div>
       <div>server: html</div>
     </div>
@@ -132,7 +137,9 @@
 
   <script>
     setTimeout(() => {
-      document.getElementById('splashScreen').remove();
+      const splash = document.getElementById('splashScreen');
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 220);
     }, 3000);
   </script>
 </body>
